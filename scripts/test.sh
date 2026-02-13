@@ -27,7 +27,7 @@ docker exec $(docker-compose ps -q kafka) kafka-topics --create --topic order-ev
 # Step 4: Build application
 echo ""
 echo "Step 4: Building break-free application..."
-go build -o break-free
+go build -o break-free ./cmd/break-free
 
 # Open colored terminals
 echo ""
@@ -78,14 +78,14 @@ echo ""
 echo "Follow these steps in the colored terminals:"
 echo ""
 echo "STEP A: Start Kafka consumer (YELLOW terminal):"
-echo "  ./kafka-monitor.sh user-events"
+echo "  ./scripts/kafka-monitor.sh user-events"
 echo ""
 echo "STEP B: Start outbox service (BLUE terminal):"
 echo "  ./break-free -kafka-brokers localhost:9092 -db-name testdb -db-user testuser -db-pass testpass"
 echo "  (Service will create the outbox table automatically)"
 echo ""
 echo "STEP C: Insert test data and watch the magic (GREEN terminal):"
-echo "  docker exec -i break-free-postgres-1 psql -U testuser -d testdb < example.sql"
+echo "  docker exec -i break-free-postgres-1 psql -U testuser -d testdb < examples/example.sql"
 echo ""
 echo "STEP D: Check what happened (GREEN terminal):"
 echo "  docker exec -it break-free-postgres-1 psql -U testuser -d testdb -c \"SELECT id, topic, processed FROM break_free_outbox;\""

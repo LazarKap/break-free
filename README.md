@@ -46,7 +46,7 @@ Break-Free monitors a PostgreSQL outbox table and reliably delivers messages to 
 ```bash
 git clone <repository>
 cd break-free
-./test.sh
+./scripts/test.sh
 ```
 
 This will:
@@ -165,7 +165,7 @@ The service polls the outbox table every 5 seconds by default. Messages are proc
 
 ### Local Build
 ```bash
-go build -o break-free
+go build -o break-free ./cmd/break-free
 ```
 
 ### Docker Build
@@ -181,16 +181,22 @@ See [TESTING.md](TESTING.md) for comprehensive testing instructions.
 
 ```
 break-free/
-├── main.go              # Application entry point
-├── outbox.go            # Core outbox service logic
-├── go.mod               # Go module dependencies
-├── go.sum               # Dependency checksums
-├── docker-compose.yml   # Local infrastructure setup
-├── test.sh              # Automated testing script
-├── kafka-monitor.sh     # Kafka consumer helper
-├── example.sql          # Sample data for testing
-├── README.md            # This file
-└── TESTING.md           # Detailed testing guide
+├── cmd/
+│   └── break-free/
+│       └── main.go          # Application entry point
+├── internal/
+│   └── outbox/
+│       └── outbox.go        # Core outbox service logic
+├── scripts/
+│   ├── test.sh              # Automated testing script
+│   └── kafka-monitor.sh     # Kafka consumer helper
+├── examples/
+│   └── example.sql          # Sample data for testing
+├── go.mod                   # Go module dependencies
+├── go.sum                   # Dependency checksums
+├── docker-compose.yml       # Local infrastructure setup
+├── README.md                # This file
+└── TESTING.md               # Detailed testing guide
 ```
 
 ## Monitoring
@@ -221,26 +227,6 @@ FROM break_free_outbox
 GROUP BY topic;
 ```
 
-## Production Deployment
-
-### Database Considerations
-- Use connection pooling for high throughput
-- Set appropriate indexes on `processed` and `created_at` columns
-- Consider partitioning the outbox table for large volumes
-- Implement log cleanup for old processed records
-
-### Kafka Considerations  
-- Configure appropriate batch sizes and timeouts
-- Use multiple partitions for parallel processing
-- Set up proper authentication and SSL
-- Monitor consumer lag and throughput
-
-### Service Considerations
-- Run multiple instances for high availability
-- Configure appropriate retry policies
-- Set up monitoring and alerting
-- Use graceful shutdown handling
-
 ## Error Handling
 
 The service handles various error scenarios:
@@ -268,3 +254,4 @@ For questions or issues:
 1. Check the [TESTING.md](TESTING.md) guide
 2. Review the troubleshooting section
 3. Open an issue on GitHub
+4. Contact: lazarbogosavljevic98@gmail.com
