@@ -11,7 +11,7 @@
 cd /path/to/your/break-free
 
 # Run automated setup (cleans, builds, starts everything)
-./test.sh
+./scripts/test.sh
 ```
 
 The script automatically:

@@ -16,7 +16,7 @@ func main() {
 		kafkaUser    = flag.String("kafka-user", "", "Kafka SASL username")
 		kafkaPass    = flag.String("kafka-pass", "", "Kafka SASL password")
 		dbHost       = flag.String("db-host", "localhost", "Database host")
-		dbPort       = flag.String("db-port", "5432", "Database port")
+		dbPort       = flag.String("db-port", "5433", "Database port")
 		dbName       = flag.String("db-name", "", "Database name")
 		dbUser       = flag.String("db-user", "", "Database username")
 		dbPass       = flag.String("db-pass", "", "Database password")

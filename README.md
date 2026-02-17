@@ -78,7 +78,7 @@ This will:
 - `-kafka-user`: Kafka SASL username (for authenticated clusters)
 - `-kafka-pass`: Kafka SASL password
 - `-db-host`: Database host (default: localhost)
-- `-db-port`: Database port (default: 5432)
+- `-db-port`: Database port (default: 5433)
 - `-db-pass`: Database password
 - `-db-sslmode`: Database SSL mode (default: disable)
 
@@ -150,7 +150,7 @@ export KAFKA_BROKERS="localhost:9092"
 export KAFKA_USER="username"
 export KAFKA_PASS="password"
 export DB_HOST="localhost"
-export DB_PORT="5432"
+export DB_PORT="5433"
 export DB_NAME="myapp"
 export DB_USER="postgres"
 export DB_PASS="password"

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Clean Testing Script - Step by Step Demo
-PROJECT_DIR=$(pwd)
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "=== BREAK-FREE OUTBOX PATTERN DEMO ==="
 echo ""
@@ -29,16 +29,15 @@ echo ""
 echo "Step 4: Building break-free application..."
 go build -o break-free ./cmd/break-free
 
-# Open colored terminals
 echo ""
 echo "Opening colored terminals for testing..."
 
 # Open terminal for PostgreSQL operations
 if command -v gnome-terminal &> /dev/null; then
-    gnome-terminal --title="PostgreSQL Client" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[42;37m                                          \033[0m'; echo -e '\033[42;37m            POSTGRESQL TERMINAL            \033[0m'; echo -e '\033[42;37m                                          \033[0m'; echo ''; bash"
+    gnome-terminal --title="PostgreSQL Client" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[42;37m                                          \033[0m'; echo -e '\033[42;37m            POSTGRESQL TERMINAL            \033[0m'; echo -e '\033[42;37m                                          \033[0m'; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash"
 elif command -v osascript &> /dev/null; then
     osascript -e "tell application \"Terminal\"
-        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[42;37m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[42;37m            POSTGRESQL TERMINAL            \\\\033[0m\\\"; echo -e \\\"\\\\033[42;37m                                          \\\\033[0m\\\"; echo \\\"\\\"; bash\"
+        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[42;37m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[42;37m            POSTGRESQL TERMINAL            \\\\033[0m\\\"; echo -e \\\"\\\\033[42;37m                                          \\\\033[0m\\\"; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash\"
         tell newTab
             set background color to {8000, 45000, 8000}
             set cursor color to {65535, 65535, 65535}
@@ -48,10 +47,10 @@ fi
 
 # Open terminal for break-free service
 if command -v gnome-terminal &> /dev/null; then
-    gnome-terminal --title="Break-Free Service" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[44;37m                                          \033[0m'; echo -e '\033[44;37m         BREAK-FREE SERVICE TERMINAL       \033[0m'; echo -e '\033[44;37m                                          \033[0m'; echo ''; bash"
+    gnome-terminal --title="Break-Free Service" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[44;37m                                          \033[0m'; echo -e '\033[44;37m         BREAK-FREE SERVICE TERMINAL       \033[0m'; echo -e '\033[44;37m                                          \033[0m'; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash"
 elif command -v osascript &> /dev/null; then
     osascript -e "tell application \"Terminal\"
-        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[44;37m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[44;37m         BREAK-FREE SERVICE TERMINAL       \\\\033[0m\\\"; echo -e \\\"\\\\033[44;37m                                          \\\\033[0m\\\"; echo \\\"\\\"; bash\"
+        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[44;37m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[44;37m         BREAK-FREE SERVICE TERMINAL       \\\\033[0m\\\"; echo -e \\\"\\\\033[44;37m                                          \\\\033[0m\\\"; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash\"
         tell newTab
             set background color to {8000, 8000, 45000}
             set cursor color to {65535, 65535, 65535}
@@ -61,10 +60,10 @@ fi
 
 # Open terminal for Kafka consumer
 if command -v gnome-terminal &> /dev/null; then
-    gnome-terminal --title="Kafka Consumer" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[43;30m                                          \033[0m'; echo -e '\033[43;30m          KAFKA CONSUMER TERMINAL          \033[0m'; echo -e '\033[43;30m                                          \033[0m'; echo ''; bash"
+    gnome-terminal --title="Kafka Consumer" -- bash -c "cd \"$PROJECT_DIR\"; clear; echo -e '\033[43;30m                                          \033[0m'; echo -e '\033[43;30m          KAFKA CONSUMER TERMINAL          \033[0m'; echo -e '\033[43;30m                                          \033[0m'; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash"
 elif command -v osascript &> /dev/null; then
     osascript -e "tell application \"Terminal\"
-        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[43;30m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[43;30m          KAFKA CONSUMER TERMINAL          \\\\033[0m\\\"; echo -e \\\"\\\\033[43;30m                                          \\\\033[0m\\\"; echo \\\"\\\"; bash\"
+        set newTab to do script \"cd \\\"$PROJECT_DIR\\\"; clear; echo -e \\\"\\\\033[43;30m                                          \\\\033[0m\\\"; echo -e \\\"\\\\033[43;30m          KAFKA CONSUMER TERMINAL          \\\\033[0m\\\"; echo -e \\\"\\\\033[43;30m                                          \\\\033[0m\\\"; echo ''; echo 'Current directory:'; pwd; echo ''; echo 'If not in project root, run: cd $PROJECT_DIR'; echo ''; bash\"
         tell newTab
             set background color to {45000, 45000, 8000}
             set cursor color to {0, 0, 0}
@@ -81,8 +80,9 @@ echo "STEP A: Start Kafka consumer (YELLOW terminal):"
 echo "  ./scripts/kafka-monitor.sh user-events"
 echo ""
 echo "STEP B: Start outbox service (BLUE terminal):"
-echo "  ./break-free -kafka-brokers localhost:9092 -db-name testdb -db-user testuser -db-pass testpass"
+echo "  ./break-free -kafka-brokers localhost:9092 -db-name testdb -db-user testuser -db-pass testpass -db-port 5433"
 echo "  (Service will create the outbox table automatically)"
+echo "  (Go executable has to be built first)"
 echo ""
 echo "STEP C: Insert test data and watch the magic (GREEN terminal):"
 echo "  docker exec -i break-free-postgres-1 psql -U testuser -d testdb < examples/example.sql"
@@ -94,4 +94,3 @@ echo "What the 'processed' column means:"
 echo "  - FALSE (f): Message waiting to be sent to Kafka"
 echo "  - TRUE (t): Message successfully sent to Kafka"
 echo ""
-echo "Watch the service logs and Kafka consumer - you'll see the outbox pattern in action!"

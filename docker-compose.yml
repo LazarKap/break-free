@@ -1,3 +1,5 @@
+name: break-free
+
 services:
   postgres:
     image: postgres:15
@@ -6,10 +8,9 @@ services:
       POSTGRES_USER: testuser
       POSTGRES_PASSWORD: testpass
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./example.sql:/example.sql
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.4.0
